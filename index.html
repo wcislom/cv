@@ -269,14 +269,14 @@ const bro=new ResizeObserver(drawBranch);bro.observe($('pw'));drawBranch();
 const A=[
  ['svc-architecture','Architecture',[['System design · microservices','production','Azure microservices system; AgTech platform'],['DDD · CQRS · Clean Architecture','production','AgTech microservices, calc engine'],['Event-driven integration','production','Service Bus events, outbox, idempotent consumers'],['ADRs · design reviews','production','defended the calc-engine design; 12 ADRs in TalentSync']]],
  ['svc-dotnet','.NET',[['C# / .NET 10','12 years','all .NET roles since 2012'],['ASP.NET Core (REST)','production','APIs, versioning, DI, async/await'],['EF Core · Dapper','production','migrations, hot-path SQL'],['Code generation tools','production','~30% less boilerplate at Sii']]],
- ['svc-node','Node.js / TS',[['TypeScript','since 2019','Angular, then backend services'],['Node.js · NestJS','since 2024','calc engine, import pipeline, identity service'],['Horizontal scaling','production','~5,000 products in ~40 s on Kubernetes pods'],['Excel import pipeline','production','6 related sheets, ~2,000 records/min']]],
+ ['svc-node','Node.js / TS',[['TypeScript','since 2019','Angular, then backend services'],['Node.js · NestJS','since 2024','calc engine, import pipeline, identity service'],['Horizontal scaling','production','thousands of products, sub-minute latency requirement'],['Excel import pipeline','production','multi-sheet relational workbooks, events on Service Bus']]],
  ['svc-ai','AI & LLM',[['Prompt evals','portfolio','versioned prompts evaluated offline'],['Prompt shield · guardrails','portfolio','injection tests, PII masking, output validation'],['Microsoft.Extensions.AI','portfolio','provider-agnostic IChatClient, Anthropic Claude'],['Agentic workflows','daily','Copilot story → plan → code → AI review; Claude Code']]],
  ['svc-leadership','Leadership',[['Technical hiring','30+ interviews','defined hiring criteria'],['Mentoring · code review','ongoing','incl. AI-generated code'],['Requirements analysis','production','lending features from PO requirements'],['Scrum','ongoing','refinement, sprint planning']]],
  ['svc-messaging','Messaging',[['Azure Service Bus','production','events from import pipeline and services'],['Azure Event Hubs','portfolio','partitioned by candidate ID'],['RabbitMQ','production','NestJS ramp-up project'],['Outbox · idempotency','portfolio','delivery guarantees in TalentSync']]],
  ['svc-cloud','Cloud & DevOps',[['Azure App Service · AKS','production','zero-downtime slot swaps across 10 apps'],['Kubernetes · Helm','production','scaled calc-engine pods; Helm hooks'],['Azure DevOps · GitHub Actions','production','CI/CD with integration and E2E tests'],['Docker','production','containerised services']]],
  ['svc-data','Data',[['SQL Server · Azure SQL','production','~50% faster data-heavy features'],['Query tuning · data modeling','production','execution plans, indexing, rewrites'],['Redis','production','caching']]],
  ['svc-observability','Observability',[['OpenTelemetry','production','end-to-end tracing'],['App Insights · Azure Monitor','production','alerts, dashboards, production diagnostics'],['Serilog','production','structured logging'],['Polly · rate limiting','production','retries, circuit breaker, 429 handling']]],
- ['svc-security','Security',[['OAuth 2.0 · JWT · SSO','production','Ping Identity integration'],['Managed identities','production','no stored secrets'],['PII masking','portfolio','before any LLM call']]],
+ ['svc-security','Security',[['OAuth 2.0 · JWT · SSO','production','identity microservice, enterprise SSO'],['Managed identities','production','Azure SDK auth'],['PII masking','portfolio','before any LLM call']]],
  ['svc-testing','Testing',[['xUnit · NUnit · NSubstitute','production','.NET unit and integration tests'],['Jest','production','NestJS services'],['Testcontainers','portfolio','real dependencies in CI'],['Artillery · SonarQube','production','load tests, quality gates']]],
  ['svc-frontend','Frontend',[['Angular','production','Signals, RxJS, NgRx'],['Data-heavy UIs','production','forms and tables, AgTech'],['HTML5 · CSS3','production','end-to-end feature ownership']]]
 ];
@@ -294,9 +294,9 @@ svcs.forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;show()}));show(
 const R=[
  {tag:'v4 · current',cls:'cur',t:'Senior Software Developer',co:'Accenture Poland · client: global FMCG company',w:'03/2024 – now',p:[
   'Designed a distributed calculation engine: a horizontally scaled TypeScript/NestJS microservice (Clean Architecture) on Kubernetes, part of an Azure-based microservices system; documented key decisions and defended the design in a review with the solution architect.',
-  'The engine values ~5,000 products in ~40 seconds against a 1-minute SLA by parallelizing across pods, driven by a hand-rolled process manager with built-in error handling.',
-  'Built a Node.js import pipeline for pricing models (Excel, 6 related sheets) publishing events via Azure Service Bus; ~2,000 records per minute on one node.',
-  'Built an identity microservice integrated with Ping Identity SSO (OAuth 2.0/JWT); managed identities everywhere, no stored secrets.',
+  'The engine values thousands of products within a sub-minute latency requirement by parallelizing across pods, driven by a hand-rolled process manager with built-in error handling.',
+  'Built a Node.js import pipeline for pricing models (multi-sheet Excel workbooks) publishing events via Azure Service Bus.',
+  'Built an identity microservice with enterprise SSO (OAuth 2.0/JWT).',
   'Defined hiring criteria, ran technical interviews and mentored less experienced developers; reviewed AI-generated code in the team’s agentic Copilot workflow.'],
   s:'TypeScript · NestJS · Kubernetes · Service Bus · Azure SQL · RabbitMQ'},
  {tag:'v3',t:'Senior Software Developer',co:'Sii Polska · client: US AgTech company',w:'01/2019 – 02/2024',p:[
